@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153a2b">
+<meta name="description" content="Registre, revise e analise observações da natureza com ciência cidadã.">
+<title>Atlas Vivo · Ciência cidadã</title>
+<link rel="alternate" hreflang="pt-BR" href="https://atlas-vivo-natureza.workspace-de-0893.chatgpt.site/">
+<link rel="alternate" hreflang="en" href="https://atlas-vivo-natureza.workspace-de-0893.chatgpt.site/en">
+<link rel="stylesheet" href="/atlas.css">
+<script defer src="/atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="header"><div class="navwrap">
+  <a href="#explorar" class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 24c1-9 7-15 18-17-1 11-7 17-16 17M6 26c4-5 8-9 14-13M12 20l-1-5m5 2h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>Atlas Vivo<small>CIÊNCIA CIDADÃ</small></span></a>
+  <nav id="primary-nav" aria-label="Navegação principal">
+    <a href="#explorar" data-nav="explorar">Explorar</a><a href="#analise" data-nav="analise">Análise</a><a href="#pesquisa" data-nav="pesquisa">Pesquisa</a><a href="#meus" data-nav="meus">Minhas observações</a><a href="#metodo" data-nav="metodo">Metodologia</a><a href="#admin" data-nav="admin" id="admin-link" hidden>Administração</a>
+  </nav>
+  <div class="nav-actions">
+    <div class="language-switch" role="group" aria-label="Idiomas">
+      <a href="/" data-language lang="pt-BR" aria-current="true">Português</a>
+      <a href="/en" data-language lang="en">English</a>
+    </div>
+    <button class="button secondary compact" id="account" aria-haspopup="dialog">Conectar carteira</button>
+    <button class="button secondary compact nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu de navegação">Menu</button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="view-explorar" class="view">
+  <div class="hero">
+    <div class="hero-media"></div>
+    <div class="hero-content"><p class="eyebrow">NATUREZA OBSERVADA EM COMUNIDADE</p>
+    <h1>O que você viu<br>na natureza hoje?</h1>
+    <p>Registre espécies, acompanhe a revisão e ajude a construir um acervo aberto de biodiversidade.</p>
+    <a class="button lime" href="#registrar"><span aria-hidden="true" class="plus">+</span> Nova observação</a></div>
+    <a class="credit" href="https://commons.wikimedia.org/wiki/File:Parque_Estadual_da_Serra_do_Mar_Jose_Bran_10.jpg" target="_blank" rel="noopener">Serra do Mar · José Bran · CC BY-SA 4.0</a>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="sectionhead"><div><h2>Observações da comunidade</h2><p>Registros publicados após revisão.</p></div><a class="button secondary compact" href="/api/darwin-core.csv">Baixar CSV Darwin Core</a></div>
+  <div id="explore-list" class="panel">Carregando observações…</div>
+  <div class="pager" id="pager" hidden><button class="button secondary compact" id="prev">Anterior</button><span id="page-label"></span><button class="button secondary compact" id="next">Próxima</button></div>
+</section>
+<section id="view-registrar" class="view" hidden>
+  <div class="sectionhead"><div><h1 id="form-title">Nova observação</h1><p>Registre o que encontrou, quando e onde.</p></div></div>
+  <form id="occurrence" class="panel form">
+    <fieldset><legend>Espécie e data</legend><div class="fields">
+      <label>Nome popular<input name="vernacularName" maxlength="160" placeholder="Ex. sabiá-laranjeira"></label>
+      <label>Nome científico<input name="scientificName" maxlength="160" placeholder="Ex. Turdus rufiventris"></label>
+      <label>Data da observação<input name="eventDate" type="date" required></label>
+      <label>Indivíduos observados<input name="individualCount" type="number" min="1" max="10000000" step="1"></label>
+    </div></fieldset>
+    <fieldset><legend>Localização</legend><div class="fields">
+      <label>Código do país<input name="countryCode" value="BR" minlength="2" maxlength="2" required></label>
+      <label>Estado ou província<input name="stateProvince" maxlength="100"></label>
+      <label>Localidade<input name="locality" maxlength="150"></label>
+      <div class="geo-action"><button type="button" class="button secondary compact" id="locate">Usar minha localização</button></div>
+      <label>Latitude<input name="decimalLatitude" type="number" min="-90" max="90" step="any"></label>
+      <label>Longitude<input name="decimalLongitude" type="number" min="-180" max="180" step="any"></label>
+      <label>Incerteza da localização (m)<input name="coordinateUncertaintyInMeters" type="number" min="1" step="any"></label>
+      <label class="check"><input type="checkbox" name="sensitive" checked> Proteger localização e dia exatos desta observação</label>
+    </div><p class="muted">Quando a proteção está ativa, o público vê somente o país e o mês. As coordenadas exatas são sempre restritas.</p></fieldset>
+    <fieldset><legend>Método e evidências</legend><div class="fields">
+      <label>Protocolo de coleta<input name="samplingProtocol" placeholder="Observação oportunística" maxlength="100"></label>
+      <label>Link de evidência (HTTPS)<input name="associatedMedia" type="url" maxlength="700" placeholder="Foto, áudio ou vídeo"></label>
+      <label class="full">Notas para revisão<textarea name="occurrenceRemarks" rows="3" maxlength="1200"></textarea></label>
+    </div></fieldset>
+    <label class="check consent"><input name="consent" type="checkbox" required> Autorizo a publicação dos campos selecionados após revisão, sob CC BY 4.0.</label>
+    <div class="actions"><button class="button primary" type="submit">Enviar para revisão</button><p class="message" id="form-message" role="status"></p></div>
+  </form>
+</section>
+<section id="view-analise" class="view" hidden>
+  <div class="sectionhead"><div><h1>Análise do acervo</h1><p>Explore a cobertura do conjunto de observações revisadas.</p></div><a class="button secondary compact" href="/api/darwin-core.csv">Baixar CSV Darwin Core</a></div>
+  <div class="metrics" id="analysis-metrics"></div><div class="analyses" id="analyses"></div>
+  <div class="callout"><strong>Como interpretar</strong><p>Os totais refletem os registros recebidos e aprovados. A coleta oportunística e a distribuição desigual do esforço de observação limitam inferências sobre abundância e ausência de espécies.</p></div>
+</section>
+<section id="view-pesquisa" class="view research" hidden>
+  <header class="lab-heading">
+    <h1>Dados abertos e pesquisa</h1>
+    <p>Explore uma pergunta de cada vez, com evidências da literatura e mapas por país.</p>
+    <p id="research-source-date" class="lab-provenance"></p>
+    <a class="button secondary lab-brazil-link" href="#biomas">Explorar os biomas do Brasil</a>
+    <a class="button secondary lab-brazil-link" href="#bahia">Explorar os municípios da Bahia</a>
+  </header>
+  <p id="research-loading" class="panel" role="status">Carregando dados globais…</p>
+  <button type="button" id="research-retry" class="button secondary" hidden>Tentar carregar novamente</button>
+  <div id="research-workspace" hidden>
+    <div class="lab-layout lab-atlas-layout">
+      <div class="lab-filters lab-toolbar panel">
+        <form id="research-filters">
+          <label>Tema da pesquisa<select id="research-question"></select></label>
+          <label>Ano do recorte<select id="research-year"></select></label>
+          <label>Continente<select id="research-region"></select></label>
+        </form>
+      </div>
+      <div class="lab-results">
+        <article id="research-design" class="panel lab-panel lab-design">
+          <h2 id="research-question-heading"></h2>
+          <div id="research-review" class="lab-review"></div>
+        </article>
+        <section id="research-map" class="panel lab-panel lab-map-panel">
+          <div class="lab-map-head">
+            <h2>Mapas por território</h2>
+            <p>Toque no mapa ou escolha um país para comparar seus valores.</p>
+          </div>
+          <div class="lab-map-controls">
+            <label>Exibição<select data-map-choices></select></label>
+            <label>País ou território<select data-map-country></select></label>
+          </div>
+          <p data-map-status role="status"></p>
+          <div data-map-summary class="lab-map-summary" aria-live="polite"></div>
+          <div data-map-canvas class="lab-map-canvas"></div>
+          <p class="lab-map-foot">As cores representam valores nacionais. Cada mapa tem uma escala própria. As amostras dos gráficos podem ser menores.<br>
+            <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-details/">Limites cartográficos do Natural Earth</a>
+          </p>
+        </section>
+        <section id="research-visual" class="panel lab-panel lab-visual" hidden></section>
+        <details class="panel lab-secondary">
+          <summary>Método, resultados completos e CSV</summary>
+          <button type="button" id="research-method-download" class="button secondary">Baixar dados do método em CSV</button>
+          <article id="research-method" class="lab-panel lab-method"></article>
+        </details>
+        <details class="panel lab-secondary">
+          <summary>Explorar correlações e dispersão</summary>
+          <div id="research-plot-rationale" class="lab-axis-notes"></div>
+          <div class="lab-summary" id="research-summary"></div>
+          <article class="lab-panel">
+            <div class="lab-chart-header">
+              <h2>Relação entre os indicadores</h2>
+              <label>Visualização<select id="research-plot">
+                <option value="raw">Valores dos eixos</option>
+                <option value="adjusted">Após o ajuste</option>
+              </select></label>
+            </div>
+            <p id="research-status" class="muted" role="status"></p>
+            <button type="button" id="research-download" class="button secondary">Baixar dados da dispersão em CSV</button>
+            <div id="research-chart" class="lab-chart" tabindex="0" role="region" aria-label="Gráfico dos indicadores"></div>
+            <div id="research-detail" hidden>
+              <details class="lab-details" id="research-diagnostics">
+                <summary>Diagnóstico do ajuste</summary>
+                <div id="research-model-note"></div>
+                <div id="research-sensitivity" class="lab-table"></div>
+              </details>
+              <h3>Resumo dos indicadores</h3>
+              <div id="research-describe" class="lab-table"></div>
+              <details class="lab-details"><summary>Ver países e valores usados</summary><div id="research-points" class="lab-table"></div></details>
+            </div>
+          </article>
+        </details>
+      </div>
+    </div>
+    <div class="lab-context">
+      <details class="panel lab-panel lab-secondary">
+        <summary>Pesquisas relacionadas</summary>
+        <p class="muted">Os estudos ajudam a explicar por que a pergunta faz sentido e até onde a comparação permite responder.</p>
+        <div id="research-studies" class="lab-studies"></div>
+      </details>
+      <details class="panel lab-panel lab-secondary">
+        <summary>Fontes dos dados</summary>
+        <div id="research-sources" class="lab-sources"></div>
+        <details class="lab-details">
+          <summary>Método da dispersão e limites gerais</summary>
+          <p>O painel usa países e territórios com dados para os eixos e os controles. As estatísticas brutas e ajustadas usam o mesmo conjunto, com peso igual por país. As ausências aparecem no recorte e não são preenchidas com zero.</p>
+          <p>Pearson resume a associação linear e Spearman compara a ordem dos valores. O ajuste remove de cada eixo a parte associada linearmente aos controles e compara os resíduos. O R² parcial corresponde ao quadrado do Pearson parcial.</p>
+          <p>O continente entra como categoria no recorte mundial. Ele absorve diferenças médias amplas. Dependência espacial entre vizinhos, variáveis omitidas e a escala nacional limitam a interpretação. Os resultados são descritivos e não estabelecem relações de causa e efeito.</p>
+        </details>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="view-biomas" class="view research" hidden>
+  <header class="lab-heading">
+    <h1>Brasil · cobertura e uso da terra</h1>
+    <p>Explore 41 anos de dados dos seis biomas brasileiros. Veja a cobertura de cada ano e as mudanças de classe entre dois anos.</p>
+    <a class="button secondary lab-brazil-link" href="#pesquisa">Voltar à pesquisa global</a>
+    <a class="button secondary lab-brazil-link" href="#bahia">Explorar os municípios da Bahia</a>
+  </header>
+  <p id="brazil-status" class="panel" role="status">Carregando a série brasileira…</p>
+  <button type="button" id="brazil-retry" class="button secondary" hidden>Tentar carregar novamente</button>
+  <div id="brazil-body" hidden>
+    <div class="brazil-grid">
+      <section class="panel lab-panel">
+        <h2>O que cobre cada bioma?</h2>
+        <div class="lab-map-controls">
+          <label>Ano no mapa<select id="brazil-year"></select></label>
+          <label>Camada do mapa<select id="brazil-metric"></select></label>
+        </div>
+        <figure id="brazil-map" class="lab-map brazil-map"></figure>
+        <p class="lab-map-foot">Selecione um bioma no mapa ou na lista de recortes. O mapa mostra o valor do bioma inteiro.</p>
+      </section>
+      <section class="panel lab-panel">
+        <h2>Como a cobertura mudou?</h2>
+        <div class="lab-map-controls">
+          <label>Bioma<select id="brazil-biome"></select></label>
+          <label>Estado dentro do bioma<select id="brazil-state"></select></label>
+        </div>
+        <p id="brazil-series-name" class="brazil-selection" role="status"></p>
+        <div id="brazil-stats" class="lab-summary brazil-stats"></div>
+        <div id="brazil-series-chart" class="brazil-trend"></div>
+        <button type="button" id="brazil-coverage-download" class="button secondary">Baixar série de cobertura em CSV</button>
+      </section>
+    </div>
+    <section class="panel lab-panel brazil-flow">
+      <div class="brazil-flow-head">
+        <div><h2>Que mudanças de uso aparecem no mapa?</h2><p id="brazil-flow-title" class="brazil-selection" role="status"></p></div>
+        <label>Intervalo de transição<select id="brazil-period"></select></label>
+      </div>
+      <div id="brazil-flow-results"></div>
+      <button type="button" id="brazil-transition-download" class="button secondary">Baixar transições em CSV</button>
+    </section>
+    <article class="panel lab-panel lab-review brazil-review">
+      <p class="lab-review-label">Ciclo 2 · revisão bibliográfica</p>
+      <h2>Por que comparar os mesmos lugares?</h2>
+      <p class="lab-review-answer">Uma fazenda pode virar lavoura enquanto outra área volta a ter vegetação nativa. O saldo do bioma pode esconder essas duas mudanças. Os estudos de trajetória acompanham o mesmo pixel ao longo do tempo.</p>
+      <details class="lab-details">
+        <summary>Estudos e limites da leitura</summary>
+        <ul>
+          <li><p>Souza et al. reconstruíram as séries com imagens Landsat e validaram as classes com uma amostra estratificada. A precisão variou entre biomas.</p><a href="https://doi.org/10.3390/rs12172735">Souza et al. · Remote Sensing · 2020</a></li>
+          <li><p>Silva et al. encontraram mais alternâncias anuais de classe no mapeamento do que nos pontos de referência. Isso favorece a leitura de períodos mais longos.</p><a href="https://doi.org/10.1080/17538947.2025.2528604">Silva et al. · International Journal of Digital Earth · 2025</a></li>
+          <li><p>Fonseca et al. distinguiram ganhos, perdas e alternâncias por pixel com a série de 1985 a 2024. Aqui, as transições da Coleção 11 comparam a classe no início e no fim de cada intervalo.</p><a href="https://doi.org/10.3390/land15101867">Fonseca et al. · Land · 2026</a></li>
+        </ul>
+        <p>Busca em 22 dez. 2026 no catálogo do MapBiomas e no buscador web. Termos: MapBiomas, trajetórias, alternância e validação. Esta é uma revisão narrativa focada em como ler mudanças no tempo.</p>
+      </details>
+      <details class="lab-details">
+        <summary>Fontes e definições</summary>
+        <p>Dados MapBiomas, Coleção 11, versão 1. A cobertura nativa reúne formações florestais, savânicas e campestres, vegetação costeira, áreas úmidas, afloramentos rochosos e apicuns nas classes florestal e herbácea-arbustiva da coleção. Pastagem e lavouras seguem as classes da coleção. O mosaico de usos e a silvicultura ficam fora dessas duas classes. O percentual usa toda a área observada, incluindo outros usos.</p>
+        <p>As transições indicam classes mapeadas nos dois anos do intervalo. A passagem de pastagem para classe nativa mostra uma mudança de classificação, que pode ser investigada em campo. Os limites simplificados do IBGE servem para o mapa. As áreas vêm da tabela do MapBiomas.</p>
+        <p><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/">Estatísticas e método do MapBiomas</a> · <a href="https://www.ibge.gov.br/geociencias/cartas-e-mapas/informacoes-ambientais/15842-biomas.html?edicao=45164">Limites dos biomas do IBGE, 2025</a></p>
+      </details>
+    </article>
+  </div>
+</section>
+<section id="view-bahia" class="view research" hidden>
+  <header class="lab-heading">
+    <h1>Bahia · terra, fogo e água</h1>
+    <p>Compare supressão de vegetação, área queimada e água superficial em escala municipal, de 1987 a 2025.</p>
+    <a class="button primary lab-brazil-link" href="#bahia-pixels">Abrir mapa pixel a pixel</a>
+    <a class="button secondary lab-brazil-link" href="#biomas">Voltar aos biomas do Brasil</a>
+  </header>
+  <p id="bahia-status" class="panel" role="status">Carregando os municípios…</p>
+  <button type="button" id="bahia-retry" class="button secondary" hidden>Tentar carregar novamente</button>
+  <div id="bahia-body" hidden>
+    <div class="panel bahia-controls lab-map-controls">
+      <label>Município<select id="bahia-city"></select></label>
+      <label>Ano da comparação<select id="bahia-year"></select></label>
+      <label>Camadas do mapa<select id="bahia-layer"></select></label>
+    </div>
+    <section class="panel lab-panel bahia-summary">
+      <h2 id="bahia-heading" role="status"></h2>
+      <div id="bahia-stats" class="lab-summary"></div>
+    </section>
+    <section class="panel lab-panel bahia-maps-panel">
+      <h2>Onde aparecem as mudanças?</h2>
+      <p id="bahia-coverage" class="muted"></p>
+      <p class="muted">Toque em um município no mapa ou selecione na lista. O mesmo município fica destacado nas três camadas.</p>
+      <div id="bahia-maps" class="bahia-maps"></div>
+      <p class="lab-map-foot">Cada camada tem sua própria escala. O percentual usa a área observada pelo MapBiomas no município em 2025 como referência fixa.</p>
+    </section>
+    <section class="panel lab-panel bahia-history-panel">
+      <h2>Como os três indicadores variaram?</h2>
+      <p class="muted">Séries anuais em hectares, com escalas próprias. A linha pontilhada marca o ano selecionado.</p>
+      <div id="bahia-history" class="bahia-history"></div>
+      <h3>Cobertura da terra no ano selecionado</h3>
+      <dl id="bahia-cover" class="bahia-cover"></dl>
+      <button type="button" id="bahia-export" class="button secondary">Baixar série municipal em CSV</button>
+    </section>
+    <details class="panel lab-secondary">
+      <summary>Como o cruzamento foi feito</summary>
+      <p>Os dados foram ligados pelo código do município do IBGE e pelo ano. O painel compara valores municipais. A área queimada em cobertura nativa vem do cruzamento por pixel que o MapBiomas Fogo já publica. Comparar com a água municipal mostra coincidências no tempo e no território, com causas a investigar.</p>
+      <p>Supressão soma vegetação primária e secundária convertida para uso antrópico no produto de desmatamento. Área queimada mede cicatrizes mapeadas. Água superficial mede área classificada como água no produto anual. O cinza nos mapas marca valores ausentes.</p>
+      <p>A cobertura nativa agrega as classes florestal e herbácea-arbustiva da Coleção 11. Pastagem e lavouras seguem a legenda original. O percentual de cada variável usa a área de referência do município, que inclui outros usos.</p>
+      <ul>
+        <li><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/">MapBiomas Cobertura · Coleção 11</a></li>
+        <li><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/desmatamento/anual/">MapBiomas Desmatamento · Coleção 11</a></li>
+        <li><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/mapeamento-anual/anual/">MapBiomas Fogo · Coleção 5.1</a></li>
+        <li><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/agua/mapeamento-anual/superficie-de-agua-anual/">MapBiomas Água · Coleção 5</a></li>
+        <li><a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">Limites municipais simplificados · IBGE</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+<section id="view-bahia-pixels" class="view research" hidden>
+  <header class="lab-heading">
+    <h1>Bahia · mapa pixel a pixel</h1>
+    <p>Explore onde a área queimada de 2023 coincidiu com perda de vegetação nativa e onde a água superficial recuou nos dois anos seguintes.</p>
+    <a class="button secondary lab-brazil-link" href="#bahia">Voltar ao painel municipal</a>
+  </header>
+  <p id="pixels-status" class="panel" role="status">Carregando o mapa…</p>
+  <div id="pixels-content" hidden>
+    <section class="panel pixels-panel" aria-labelledby="pixels-map-heading">
+      <div class="pixels-sidebar">
+        <h2 id="pixels-map-heading">Camadas do mapa</h2>
+        <fieldset id="pixels-layers">
+          <legend class="visually-hidden">Escolha as camadas</legend>
+          <label><input type="checkbox" value="1" checked><span style="--swatch:#f29847"></span>Área queimada</label>
+          <label><input type="checkbox" value="2" checked><span style="--swatch:#f7e185"></span>Perda de vegetação nativa</label>
+          <label><input type="checkbox" value="4" checked><span style="--swatch:#57baf0"></span>Recuo da água</label>
+        </fieldset>
+        <ul class="pixels-legend">
+          <li><span style="--swatch:#ee6263"></span>Fogo e perda no mesmo pixel</li>
+          <li><span style="--swatch:#ed8cdb"></span>Recuo a até 1 km da coincidência</li>
+        </ul>
+        <button type="button" id="pixels-example" class="button secondary">Ver uma área de coincidência</button>
+        <button type="button" id="pixels-near" class="button secondary" hidden>Ver recuo de água próximo</button>
+        <p id="pixels-prodes-note" class="muted">A camada de perda usa o PRODES de 2023. A janela anual do PRODES pode diferir do ano civil do MapBiomas Fogo.</p>
+      </div>
+      <div class="pixels-map-frame">
+        <canvas id="pixels-map" tabindex="0" aria-label="Mapa da Bahia. Use as setas para mover e as teclas mais ou menos para ampliar ou reduzir."></canvas>
+        <div class="pixels-zoom">
+          <button type="button" id="pixels-in" aria-label="Ampliar mapa">+</button>
+          <button type="button" id="pixels-out" aria-label="Reduzir mapa">−</button>
+          <button type="button" id="pixels-reset" aria-label="Voltar à vista da Bahia">⌂</button>
+        </div>
+        <div class="pixels-map-footer">
+          <span id="pixels-resolution"></span>
+          <span id="pixels-bar" aria-label="Escala"></span>
+        </div>
+      </div>
+      <div class="pixels-feedback" aria-live="polite">
+        <span id="pixels-tile-status"></span>
+        <span id="pixels-inspection"></span>
+      </div>
+    </section>
+    <section class="panel lab-panel">
+      <h2>Áreas mapeadas na Bahia</h2>
+      <dl class="pixels-totals">
+        <div><dt>Área queimada</dt><dd id="pixels-stat-fire"></dd></div>
+        <div><dt>Perda de vegetação nativa</dt><dd id="pixels-stat-loss"></dd></div>
+        <div><dt>Fogo e perda no mesmo pixel</dt><dd id="pixels-stat-overlap"></dd></div>
+        <div><dt>Recuo da água</dt><dd id="pixels-stat-water"></dd></div>
+        <div><dt>Recuo a até 1 km da coincidência</dt><dd id="pixels-stat-near"></dd></div>
+      </dl>
+    </section>
+    <details class="panel lab-secondary">
+      <summary>Método e fontes</summary>
+      <p>As camadas foram alinhadas em uma grade de 30 × 30 m. Para a perda de vegetação vetorial, a célula recebe a classe quando seu centro está dentro de um polígono de supressão. A visão geral destaca onde há feições. Aproxime para consultar os pixels.</p>
+      <p>O recuo indica água mapeada em 2021 e 2022 e ausente do mapeamento em 2024 e 2025. O entorno de 1 km é medido a partir dos pixels de coincidência. Chuva, reservatórios e outras causas exigem análise própria.</p>
+      <ul>
+        <li><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/fogo/mapeamento-anual/anual/">MapBiomas Fogo · cicatrizes anuais</a></li>
+        <li><a id="pixels-source-loss" href="https://terrabrasilis.dpi.inpe.br/downloads/">PRODES · INPE</a></li>
+        <li><a href="https://brasil.mapbiomas.org/iniciativas-e-produtos/agua/mapeamento-anual/superficie-de-agua-anual/">MapBiomas Água · Coleção 5</a></li>
+        <li><a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">Malhas da Bahia · IBGE</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+<section id="view-meus" class="view" hidden>
+  <div class="sectionhead"><div><h1>Minhas observações</h1><p>Acompanhe o parecer e reenvie correções.</p></div><a class="button primary" href="#registrar">Nova observação</a></div>
+  <div id="mine"></div><div id="badges"></div>
+</section>
+<section id="view-admin" class="view" hidden>
+  <div class="sectionhead"><div><h1>Administração</h1><p>Revise observações, confirme contas e acompanhe atestações.</p></div></div>
+  <div id="admin-area"></div>
+</section>
+<section id="view-metodo" class="view" hidden>
+  <div class="sectionhead"><div><h1>Metodologia</h1><p>Como coletamos, revisamos e disponibilizamos os dados.</p></div></div>
+  <div class="methodgrid">
+    <article class="panel"><h2>Projeto e conjunto de dados</h2><p>O Atlas Vivo registra ocorrências de biodiversidade observadas por pessoas. O acervo reúne registros revisados, com atribuição ao Atlas Vivo e licença CC BY 4.0. O protocolo padrão é observação oportunística.</p><p>Os metadados descrevem o objetivo do projeto, o método, a licença e as unidades de observação, seguindo a estrutura do <a href="https://core.citizenscience.org/">PPSR Core</a>. O CSV usa termos do <a href="https://dwc.tdwg.org/terms/">Darwin Core</a>. Consulte os <a href="/api/metadata">metadados do acervo</a>.</p></article>
+    <article class="panel"><h2>Qualidade e retorno</h2><p>O formulário verifica data, coordenadas e incerteza. A revisão humana confere a identificação e as evidências, com retorno a quem enviou a observação. A equipe pode pedir ajustes ou restringir a localização antes de publicar.</p><p>O fluxo segue princípios de participação, acesso e produção compartilhada da <a href="https://www.rbcc.ong.br/index.php?option=com_content&amp;view=article&amp;id=4&amp;Itemid=105">RBCC</a> e da <a href="https://www.sei.org/publications/ten-principles-citizen-science/">ECSA</a>.</p></article>
+    <article class="panel"><h2>Privacidade e cobertura</h2><p>E-mail, autoria, links de evidência, notas e coordenadas exatas ficam restritos. Observações protegidas aparecem com mês e país. Nos demais registros, a cobertura pode aparecer como uma célula ampla calculada com <a href="https://github.com/starling-foundries/burin-core">Burin Core</a>.</p><p>Compartilhe materiais e conhecimentos tradicionais somente com autorização de quem os detém.</p></article>
+    <article class="panel"><h2>Atestações e selos</h2><p>Uma atestação Sepolia pode vincular uma revisão à versão pública do registro. Ela documenta o parecer emitido pela equipe. O selo da primeira contribuição é opcional e publica o endereço da carteira mediante consentimento.</p><p>O selo é intransferível e a equipe pode revogá-lo. A revogação permanece visível no histórico público da rede.</p></article>
+    <article class="panel"><h2>Acompanhamento de impacto</h2><p>O acervo mede participação, táxons registrados e distribuição da coleta. Esses indicadores documentam a atividade do projeto e servem como insumo para uma avaliação de impacto nos domínios do <a href="https://link.springer.com/article/10.1007/s11625-021-00959-2">CSIAF</a>. Resultados para políticas públicas e metas dos ODS requerem indicadores e avaliação próprios.</p></article>
+  </div>
+</section>
+</main>
+<footer><div><a href="#explorar" class="footer-brand">Atlas Vivo</a><span>Observações de biodiversidade feitas em comunidade.</span></div><div><a href="#metodo">Metodologia e dados</a><a href="#admin">Área da equipe</a></div></footer>
+<dialog id="profile" aria-labelledby="profile-title"><div class="dialog-inner"><div class="sectionhead"><h2 id="profile-title">Sua conta</h2><button class="iconbutton" id="close-account" aria-label="Fechar">×</button></div><div id="profile-content"></div></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>

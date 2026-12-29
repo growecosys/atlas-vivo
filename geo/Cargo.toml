@@ -1,0 +1,15 @@
+[package]
+name = "atlas_burin"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+burin-core = { git = "https://github.com/starling-foundries/burin-core.git", rev = "aba299df3828666098ade4da5bc805e0bc0b5079" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"

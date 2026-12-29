@@ -1,0 +1,1 @@
+{"name":"atlas-vivo","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --test","dev":"node scripts/dev.mjs"},"dependencies":{"@human.tech/waap-sdk":"2.4.2","viem":"2.58.8"},"devDependencies":{"binaryen":"132.0.0","esbuild":"0.27.0","solc":"0.8.30"}}
