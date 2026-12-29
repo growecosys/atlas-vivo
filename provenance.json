@@ -1,0 +1,424 @@
+{
+  "project": "appgprj_6b0e63f76c34819195da64262cddfc5b",
+  "version": 15,
+  "commit": "c7ac88ee8b40ecc877ee42701e45fa3358bd4f33",
+  "tree": "9dd6fcf38991eff00d8131266b0116b0236a4a84",
+  "hosting": "cloudflare",
+  "access": "public",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "original": "ed06e77537f6ad399680fba17d33441e370eea79",
+      "portable": "ed06e77537f6ad399680fba17d33441e370eea79"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "mode": "100644",
+      "original": "74bb2b4ac67fcdaf517fbae9c13b51c3e6d50d3f",
+      "portable": "01e09acd90cec4b033fa9df11daece43e386e637"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "original": "3b3a4c1e3146d0023dd317898c38daf48d4b7b2f",
+      "portable": "3b3a4c1e3146d0023dd317898c38daf48d4b7b2f"
+    },
+    {
+      "path": "contracts/AtlasSponsor.sol",
+      "mode": "100644",
+      "original": "e53a077e5424de5bb65d92e5ba579574cf155305",
+      "portable": "e53a077e5424de5bb65d92e5ba579574cf155305"
+    },
+    {
+      "path": "data/bahia-pixels.bin",
+      "mode": "100644",
+      "original": "5cd5ff29ce4efe429b345a2718d139b98775df12",
+      "portable": "5cd5ff29ce4efe429b345a2718d139b98775df12"
+    },
+    {
+      "path": "data/bahia-pixels.json",
+      "mode": "100644",
+      "original": "626dee22aeef0c1df6394c33382124ccf24e7a38",
+      "portable": "626dee22aeef0c1df6394c33382124ccf24e7a38"
+    },
+    {
+      "path": "data/research-atlas.json",
+      "mode": "100644",
+      "original": "64fd52cffede18ff0e82633d5272cc1df9c6913d",
+      "portable": "64fd52cffede18ff0e82633d5272cc1df9c6913d"
+    },
+    {
+      "path": "data/research-bahia.json",
+      "mode": "100644",
+      "original": "0c988f1a6b1dd08fcf337b7b1a11760d6cf8ced3",
+      "portable": "0c988f1a6b1dd08fcf337b7b1a11760d6cf8ced3"
+    },
+    {
+      "path": "data/research-brazil.json",
+      "mode": "100644",
+      "original": "ddc21e780f6f84fb1bb2b2e8d3c0f16f425aa552",
+      "portable": "ddc21e780f6f84fb1bb2b2e8d3c0f16f425aa552"
+    },
+    {
+      "path": "data/research-context.json",
+      "mode": "100644",
+      "original": "bc195a62bdca029969da2bf1ae203217457ba314",
+      "portable": "bc195a62bdca029969da2bf1ae203217457ba314"
+    },
+    {
+      "path": "data/research-geography.json",
+      "mode": "100644",
+      "original": "e062f676515a3a47458f94422a5fa431aafa0036",
+      "portable": "e062f676515a3a47458f94422a5fa431aafa0036"
+    },
+    {
+      "path": "data/research-snapshot.json",
+      "mode": "100644",
+      "original": "381e2eab8c2f08756d9c3f1e2795faf453a2c9fd",
+      "portable": "381e2eab8c2f08756d9c3f1e2795faf453a2c9fd"
+    },
+    {
+      "path": "drizzle/0000_atlas.sql",
+      "mode": "100644",
+      "original": "ada8bd6de4f884e46ed42254c0de18fdf5212fc1",
+      "portable": "ada8bd6de4f884e46ed42254c0de18fdf5212fc1"
+    },
+    {
+      "path": "drizzle/0001_email_delivery.sql",
+      "mode": "100644",
+      "original": "a352188f5c66605ad18332751c73c7c4c7bc80c0",
+      "portable": "a352188f5c66605ad18332751c73c7c4c7bc80c0"
+    },
+    {
+      "path": "drizzle/0002_test_accounts.sql",
+      "mode": "100644",
+      "original": "1e35416ddbf18a37b4b410ec4e18c4737f9f7392",
+      "portable": "1e35416ddbf18a37b4b410ec4e18c4737f9f7392"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "mode": "100644",
+      "original": "ff1ec60958e4af9de119206cf1781422890ea66c",
+      "portable": "ff1ec60958e4af9de119206cf1781422890ea66c"
+    },
+    {
+      "path": "geo/Cargo.lock",
+      "mode": "100644",
+      "original": "abfe1865cf71c792f42b2c3fde689d9a489f5b94",
+      "portable": "abfe1865cf71c792f42b2c3fde689d9a489f5b94"
+    },
+    {
+      "path": "geo/Cargo.toml",
+      "mode": "100644",
+      "original": "bb4b669fda7b9c29236f8584bd954e0c95d913eb",
+      "portable": "bb4b669fda7b9c29236f8584bd954e0c95d913eb"
+    },
+    {
+      "path": "geo/LICENSE-burin",
+      "mode": "100644",
+      "original": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "portable": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "geo/burin.wasm",
+      "mode": "100644",
+      "original": "a19af166ab5bc94b681d5e239f79e8c35cb95258",
+      "portable": "a19af166ab5bc94b681d5e239f79e8c35cb95258"
+    },
+    {
+      "path": "geo/src/lib.rs",
+      "mode": "100644",
+      "original": "8e85e064c2398d64d65dae39524dca16f6d3483a",
+      "portable": "8e85e064c2398d64d65dae39524dca16f6d3483a"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "original": "7caba9df130cf1b37409d6c8ac08375c3fd2f52f",
+      "portable": "7caba9df130cf1b37409d6c8ac08375c3fd2f52f"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "original": "7ba3b8edbc5e705d4074e337399e0ef0a0dfd2b2",
+      "portable": "7ba3b8edbc5e705d4074e337399e0ef0a0dfd2b2"
+    },
+    {
+      "path": "public/serra.jpg",
+      "mode": "100644",
+      "original": "04a2cf4890414a872607de6865689c8efc83a036",
+      "portable": "04a2cf4890414a872607de6865689c8efc83a036"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "mode": "100644",
+      "original": "9ec0712efc2af8d5d4b7b3e0646cdc1eed11a24a",
+      "portable": "9ec0712efc2af8d5d4b7b3e0646cdc1eed11a24a"
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "mode": "100644",
+      "original": "182415f355499b5e0293f90274541a11753c3831",
+      "portable": "182415f355499b5e0293f90274541a11753c3831"
+    },
+    {
+      "path": "scripts/geo.sh",
+      "mode": "100644",
+      "original": "b86691a3d0a3b7caede278a6d880eedc471b714a",
+      "portable": "b86691a3d0a3b7caede278a6d880eedc471b714a"
+    },
+    {
+      "path": "scripts/local-db.mjs",
+      "mode": "100644",
+      "original": "39fa01d199bf576d28af81a1b2be9632f19a320a",
+      "portable": "39fa01d199bf576d28af81a1b2be9632f19a320a"
+    },
+    {
+      "path": "scripts/localize.mjs",
+      "mode": "100644",
+      "original": "6d933aa9df21db6b936174ad699299f779e04734",
+      "portable": "6d933aa9df21db6b936174ad699299f779e04734"
+    },
+    {
+      "path": "scripts/research-atlas.py",
+      "mode": "100644",
+      "original": "f5c895c30730604425e1fb579b81a83aa47e8fd0",
+      "portable": "f5c895c30730604425e1fb579b81a83aa47e8fd0"
+    },
+    {
+      "path": "scripts/research-bahia-pixels.py",
+      "mode": "100644",
+      "original": "080207e349281af79a59db92bf90bdc617ead86e",
+      "portable": "080207e349281af79a59db92bf90bdc617ead86e"
+    },
+    {
+      "path": "scripts/research-bahia.py",
+      "mode": "100644",
+      "original": "b31f14e3b98f1fa2fede9b404cd82203a5f61fef",
+      "portable": "b31f14e3b98f1fa2fede9b404cd82203a5f61fef"
+    },
+    {
+      "path": "scripts/research-brazil.py",
+      "mode": "100644",
+      "original": "7c8a72c722dae623cb93bdbb0c5cad1dd8eb14a1",
+      "portable": "7c8a72c722dae623cb93bdbb0c5cad1dd8eb14a1"
+    },
+    {
+      "path": "scripts/research-context.py",
+      "mode": "100644",
+      "original": "b6529fc0d05b04304c5ffcb82bef0e12137cd70d",
+      "portable": "b6529fc0d05b04304c5ffcb82bef0e12137cd70d"
+    },
+    {
+      "path": "scripts/research-data.py",
+      "mode": "100644",
+      "original": "ea8161708162def2e0318e824edd3cf4b49b23f6",
+      "portable": "ea8161708162def2e0318e824edd3cf4b49b23f6"
+    },
+    {
+      "path": "scripts/research-geography.py",
+      "mode": "100644",
+      "original": "f0222b644790d9bc3482483eb7a790ca4c603dbe",
+      "portable": "f0222b644790d9bc3482483eb7a790ca4c603dbe"
+    },
+    {
+      "path": "scripts/sponsor-build.mjs",
+      "mode": "100644",
+      "original": "61de11e0e1dd7c3cd5b4a7c04677ef5687514770",
+      "portable": "61de11e0e1dd7c3cd5b4a7c04677ef5687514770"
+    },
+    {
+      "path": "src/browser.js",
+      "mode": "100644",
+      "original": "f4cb33f3c418c18f7a6f2cd5070fb1767d18fccd",
+      "portable": "f4cb33f3c418c18f7a6f2cd5070fb1767d18fccd"
+    },
+    {
+      "path": "src/dwc.js",
+      "mode": "100644",
+      "original": "bf515df40d3adb29df7062ad78b3de60bb4ed2b6",
+      "portable": "bf515df40d3adb29df7062ad78b3de60bb4ed2b6"
+    },
+    {
+      "path": "src/eas.js",
+      "mode": "100644",
+      "original": "987d65634a1dc1f751559cda7359542cdbd31a57",
+      "portable": "987d65634a1dc1f751559cda7359542cdbd31a57"
+    },
+    {
+      "path": "src/locale.js",
+      "mode": "100644",
+      "original": "e0add8dac59ab9fcc2a5b20d14970bb78242871a",
+      "portable": "e0add8dac59ab9fcc2a5b20d14970bb78242871a"
+    },
+    {
+      "path": "src/locales/api.en.json",
+      "mode": "100644",
+      "original": "83c1f40032285aee83b489fb5e38c5170bf6bf40",
+      "portable": "83c1f40032285aee83b489fb5e38c5170bf6bf40"
+    },
+    {
+      "path": "src/locales/browser.en.json",
+      "mode": "100644",
+      "original": "e75d21cbd8a7ed44a8eb5628b273efd7047fec0f",
+      "portable": "e75d21cbd8a7ed44a8eb5628b273efd7047fec0f"
+    },
+    {
+      "path": "src/locales/static.en.json",
+      "mode": "100644",
+      "original": "6232d8d657e6b4dcfd231b2121975915c35a2dd2",
+      "portable": "6232d8d657e6b4dcfd231b2121975915c35a2dd2"
+    },
+    {
+      "path": "src/page.html",
+      "mode": "100644",
+      "original": "ed5a79a2217b7d4a45a7858f5d1e2ccaa1ce8a8d",
+      "portable": "ed5a79a2217b7d4a45a7858f5d1e2ccaa1ce8a8d"
+    },
+    {
+      "path": "src/research-bahia-pixels.js",
+      "mode": "100644",
+      "original": "6fc8f0950bd0d667eef516342b790ca60afb95a4",
+      "portable": "6fc8f0950bd0d667eef516342b790ca60afb95a4"
+    },
+    {
+      "path": "src/research-bahia.js",
+      "mode": "100644",
+      "original": "7eb28eca7d3f68e199f386fc2bf4efa5a4be0a95",
+      "portable": "7eb28eca7d3f68e199f386fc2bf4efa5a4be0a95"
+    },
+    {
+      "path": "src/research-brazil.js",
+      "mode": "100644",
+      "original": "d857fc3aad88c5548d6484f16b70bfd3da622ef2",
+      "portable": "d857fc3aad88c5548d6484f16b70bfd3da622ef2"
+    },
+    {
+      "path": "src/research-content.js",
+      "mode": "100644",
+      "original": "90509df92ff07e25f674eefda87a9835a3dff8bc",
+      "portable": "90509df92ff07e25f674eefda87a9835a3dff8bc"
+    },
+    {
+      "path": "src/research-csv.js",
+      "mode": "100644",
+      "original": "8c7cef6f914a3b505a7cf847baec1beb0926adec",
+      "portable": "8c7cef6f914a3b505a7cf847baec1beb0926adec"
+    },
+    {
+      "path": "src/research-designs.js",
+      "mode": "100644",
+      "original": "ccad8ca2fc4d0d099c425a1ee7f01155858701b3",
+      "portable": "ccad8ca2fc4d0d099c425a1ee7f01155858701b3"
+    },
+    {
+      "path": "src/research-evidence.js",
+      "mode": "100644",
+      "original": "466d3cd024750146869fb8abe48474f20b5564af",
+      "portable": "466d3cd024750146869fb8abe48474f20b5564af"
+    },
+    {
+      "path": "src/research-maps.js",
+      "mode": "100644",
+      "original": "06b3c8eef617259950a3998e888eb9c5cad19f2e",
+      "portable": "06b3c8eef617259950a3998e888eb9c5cad19f2e"
+    },
+    {
+      "path": "src/research-method-view.js",
+      "mode": "100644",
+      "original": "ba1654f0d6c9ee0313489853f65f270ecc0c7160",
+      "portable": "ba1654f0d6c9ee0313489853f65f270ecc0c7160"
+    },
+    {
+      "path": "src/research-methods.js",
+      "mode": "100644",
+      "original": "48733f5736d83733692f20566d1c8ae3a0495289",
+      "portable": "48733f5736d83733692f20566d1c8ae3a0495289"
+    },
+    {
+      "path": "src/research-model.js",
+      "mode": "100644",
+      "original": "d018622bec344a3805274d79e51adc8d22584957",
+      "portable": "d018622bec344a3805274d79e51adc8d22584957"
+    },
+    {
+      "path": "src/research-review.js",
+      "mode": "100644",
+      "original": "c1055bd261f7b0cebc6f2fb767ebb1545ee79458",
+      "portable": "c1055bd261f7b0cebc6f2fb767ebb1545ee79458"
+    },
+    {
+      "path": "src/research-stats.js",
+      "mode": "100644",
+      "original": "16a01df45cb9bb2c9e8aa8a237065ef04cf5fe4e",
+      "portable": "16a01df45cb9bb2c9e8aa8a237065ef04cf5fe4e"
+    },
+    {
+      "path": "src/research.js",
+      "mode": "100644",
+      "original": "720a79e210d45c788a94c84dc53b87f7a4e1374a",
+      "portable": "720a79e210d45c788a94c84dc53b87f7a4e1374a"
+    },
+    {
+      "path": "src/resend.js",
+      "mode": "100644",
+      "original": "841a5938a251ddca951ac06f856d60544776eef6",
+      "portable": "841a5938a251ddca951ac06f856d60544776eef6"
+    },
+    {
+      "path": "src/signing.js",
+      "mode": "100644",
+      "original": "905ad63590323ed91014ecaec6ba283d9aeef79a",
+      "portable": "905ad63590323ed91014ecaec6ba283d9aeef79a"
+    },
+    {
+      "path": "src/sponsor.js",
+      "mode": "100644",
+      "original": "66e3d59c02a89aca41ecbd2d3ca264cb1b540c55",
+      "portable": "66e3d59c02a89aca41ecbd2d3ca264cb1b540c55"
+    },
+    {
+      "path": "src/ui.css",
+      "mode": "100644",
+      "original": "ec43342802f8a1fc7401299db8e468e712099fc7",
+      "portable": "ec43342802f8a1fc7401299db8e468e712099fc7"
+    },
+    {
+      "path": "src/wallet.js",
+      "mode": "100644",
+      "original": "0caaa8a5c37ff9ecd45a464ddf6b50423256c008",
+      "portable": "0caaa8a5c37ff9ecd45a464ddf6b50423256c008"
+    },
+    {
+      "path": "src/worker.js",
+      "mode": "100644",
+      "original": "313d564445737b9a4d58defe444323254d7523c6",
+      "portable": "313d564445737b9a4d58defe444323254d7523c6"
+    },
+    {
+      "path": "test/flow.test.js",
+      "mode": "100644",
+      "original": "5050d78bf82201e41f7adf6300ebd4920b79c204",
+      "portable": "5050d78bf82201e41f7adf6300ebd4920b79c204"
+    },
+    {
+      "path": "test/localization.test.js",
+      "mode": "100644",
+      "original": "7f1d75dee25158d6abb39bd07ec4f4b44594f2a9",
+      "portable": "7f1d75dee25158d6abb39bd07ec4f4b44594f2a9"
+    },
+    {
+      "path": "test/research.test.js",
+      "mode": "100644",
+      "original": "16074b29e5bf8e5309759a1d82c4a968c8b13c56",
+      "portable": "16074b29e5bf8e5309759a1d82c4a968c8b13c56"
+    },
+    {
+      "path": "test/signing.test.js",
+      "mode": "100644",
+      "original": "9b96133a1a662ad740ca602d725a9d2f4692cafb",
+      "portable": "9b96133a1a662ad740ca602d725a9d2f4692cafb"
+    }
+  ]
+}
